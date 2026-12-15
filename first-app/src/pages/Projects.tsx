@@ -294,7 +294,7 @@ function Projects() {
                           alt={project.title}
                           loading="lazy"
                           decoding="async"
-                          className="cursor-pointer w-full h-full object-cover object-top"
+                          className="cursor-pointer w-full h-full object-contain object-center"
                           onClick={() => openLightbox(project, safeIndex)}
                         />
 
