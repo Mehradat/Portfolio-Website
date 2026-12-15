@@ -39,20 +39,20 @@ function Admin() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header className="text-black" />
+    <div className="flex flex-col min-h-screen bg-gray-50 text-gray-900 dark:bg-slate-950 dark:text-white">
+      <Header className="text-slate-900 dark:text-white" />
       
       <main className="flex-grow flex items-center justify-center px-4 py-12">
-        <div className="max-w-md w-full bg-white rounded-lg shadow-xl overflow-hidden">
+        <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-lg shadow-xl overflow-hidden">
           <div className="px-6 py-8">
-            <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">Admin Access</h2>
+            <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-8">Admin Access</h2>
             
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Username</label>
                 <input
                   type="text"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-colors"
+                  className="w-full bg-white dark:bg-slate-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-400 px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-colors"
                   placeholder="Enter your username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
@@ -60,10 +60,10 @@ function Admin() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
                 <input
                   type="password"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-colors"
+                  className="w-full bg-white dark:bg-slate-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-400 px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-colors"
                   placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -88,8 +88,8 @@ function Admin() {
             </div>
           </div>
           
-          <div className="bg-gray-100 px-6 py-4 border-t border-gray-200 text-center">
-            <p className="text-xs text-gray-500">Restricted area. Authorized personnel only.</p>
+          <div className="bg-gray-100 dark:bg-slate-800 px-6 py-4 border-t border-gray-200 dark:border-slate-700 text-center">
+            <p className="text-xs text-gray-500 dark:text-gray-400">Restricted area. Authorized personnel only.</p>
           </div>
         </div>
       </main>

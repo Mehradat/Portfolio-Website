@@ -45,20 +45,21 @@ function Home() {
       <div className="relative isolate overflow-clip pb-20 sm:pb-24 lg:pb-32">
         <div className="relative z-50">
             {/* Hero Section */}
-            <main className="font-serif px-4 sm:px-6 lg:px-10 pt-8 sm:pt-16 lg:pt-16 lg:pb-16 grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-12 min-h-[70vh] lg:min-h-137.5">
+            <main className="font-serif px-4 sm:px-6 lg:px-10 pt-4 sm:pt-8 lg:pt-8 lg:pb-16 grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-12 min-h-[70vh] lg:min-h-137.5">
               <div className="w-full space-y-5 sm:space-y-6 lg:pl-16 xl:pl-24 max-w-2xl order-2 lg:order-1">
                 <RevealOnScroll>
-                  <div className="relative group bg-gradient-to-br from-white/80 via-white/50 to-white/30 dark:from-white/10 dark:via-white/5 dark:to-transparent p-6 sm:p-10 -mx-6 sm:mx-0 rounded-3xl backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-white/60 dark:border-white/10 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_16px_48px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_16px_48px_rgba(0,0,0,0.6)] hover:border-white/90 dark:hover:border-white/20">
+                  <div className="relative group sm:w-full max-w-xl bg-gradient-to-br from-white/80 via-white/50 to-white/30 dark:from-white/10 dark:via-white/5 dark:to-transparent px-5 py-3 sm:px-8 sm:py-5 -mx-6 sm:mx-0 rounded-3xl backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-white/60 dark:border-white/10 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_16px_48px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_16px_48px_rgba(0,0,0,0.6)] hover:border-white/90 dark:hover:border-white/20">
                     <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-white/40 to-transparent dark:from-white/10 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
-                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-serif leading-tight text-slate-900 dark:text-white max-w-xl">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif leading-tight text-slate-900 dark:text-white max-w-xl">
                     Hello, my name is <br /> <span className="text-yellow-500 dark:text-yellow-400">Mehrad Ata</span>
                     </h2>
-                    <p className="text-sm sm:text-base lg:text-lg text-slate-700 dark:text-slate-300 max-w-lg mt-5 sm:mt-6 leading-relaxed">
-                    Full-stack web developer focused on building responsive, user-centered digital experiences. I work across front-end and back-end development, transforming design concepts into clean, scalable, and functional code.
+                    <p className="text-sm sm:text-base lg:text-base text-slate-700 dark:text-slate-300 max-w-lg mt-5 sm:mt-6 leading-relaxed text-justify">
+                    Full-stack web developer, Business Analytics and AI graduate student, and musician passionate about combining technology, data, and creativity. <br />
+I specialize in full-stack web development, building responsive, user-centered digital experiences across front-end and back-end technologies. I enjoy transforming ideas and design concepts into clean, scalable, and functional applications. <br /><br />
 
-With a strong foundation in modern web technologies and a passion for usability and performance, I aim to create seamless experiences across all devices and platforms.
+Currently pursuing a Master’s degree in Business Analytics and Artificial Intelligence at Ontario Tech University, I’m expanding my expertise in data analysis, visualization, statistics, and machine learning to transform complex information into meaningful insights. <br /><br />
 
-Alongside my technical work, I bring over 20 years of experience in music, which shapes my creative approach—helping me build digital products that are not only functional, but also engaging and expressive.
+Beyond technology, I bring over 20 years of experience in music as a performer, composer, and vocalist. My musical background shapes my creative perspective, allowing me to approach technology and problem-solving with both analytical thinking and artistic vision.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 mt-7 sm:mt-8 w-full sm:w-auto">
                     <a
@@ -100,11 +101,11 @@ Alongside my technical work, I bring over 20 years of experience in music, which
         <RevealOnScroll>
             <div className="text-center mb-16">
             <h3 className="text-3xl sm:text-4xl font-bold font-serif mb-4 relative inline-block text-slate-900 dark:text-white max-w-3xl">
-                Not Just a Musician. Not Just a Developer.
+                Beyond Music. Beyond Technology.
                 <span className="absolute left-1/2 -translate-x-1/2 -bottom-2.5 w-24 h-1 bg-yellow-400"></span>
             </h3>
             <p className="text-slate-700 dark:text-slate-300 mt-4 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed px-2">
-              Creativity, authenticity, adaptability, and continuous growth guide both my music and my technology work.
+              Creativity, analytical thinking, and continuous learning drive my journey across music, web development, and business analytics. I believe in combining artistic vision with technology and data to create meaningful experiences and innovative solutions.
             </p>
             </div>
         </RevealOnScroll>
@@ -112,19 +113,19 @@ Alongside my technical work, I bring over 20 years of experience in music, which
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
           {[
             {
-              title: "Creativity",
-              icon: icon1,
-              desc: "Over 20 years of performance, composition, and instruction shaped my storytelling, rhythm, and emotional awareness.",
-            },
-            {
-              title: "Technology",
-              icon: icon2,
-              desc: "I translate design concepts into clean, maintainable, and scalable code using modern web technologies.",
-            },
-            {
-              title: "Integration",
+              title: "Business Analytics & AI",
               icon: icon3,
-              desc: "I intentionally merge music and interactive media to create experiences that are both functional and emotionally resonant.",
+              desc: "Exploring data analysis, statistical methods, visualization, and machine learning to uncover patterns, generate insights, and support data-driven decisions.",
+            },
+            {
+              title: "Web Development",
+              icon: icon2,
+              desc: "I build responsive, user-centered web applications using modern front-end and back-end technologies, transforming ideas into functional digital experiences.",
+            },
+            {
+              title: "Creativity & Music",
+              icon: icon1,
+              desc: "Over 20 years of experience in music performance, composition, vocal arts, and instruction have shaped my creative perspective and artistic expression.",
             },
           ].map((item, index) => (
             <RevealOnScroll key={index}>

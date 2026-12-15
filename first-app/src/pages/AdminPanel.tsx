@@ -42,6 +42,7 @@ const categories = [
   "Music + Code Integration",
   "Full-Stack Development",
   "Front-End Showcase",
+  "Data Analytics & AI",
 ];
 
 function AdminPanel() {
