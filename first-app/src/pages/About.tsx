@@ -57,12 +57,12 @@ const education = [
     {
         year: "2026 - 2028",
         title: "Business Analytics and Artificial Intelligence (Master's Degree)",
-        school: "Ontario Tech University, Canada",
+        school: "Ontario Tech University, Oshawa, Ontario, Canada",
     },
     {
         year: "2025 - 2026",
         title: "Interactive Media Management (Graduate Certificate)",
-        school: "Sheridan College, Canada",
+        school: "Sheridan College, Oakville, Ontario, Canada",
     },
     {
         year: "2024 - 2025",
