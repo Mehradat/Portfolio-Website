@@ -269,7 +269,7 @@ function About() {
                   Musician, Data & Web Developer.
                 </motion.span>
               </h1>
-              <p className="text-xl text-slate-700 dark:text-slate-300 mb-8 leading-relaxed max-w-lg">
+              <p className="text-xl text-slate-700 dark:text-slate-300 mb-8 leading-relaxed max-w-lg text-justify">
                 I’m a creative technologist, web developer, and Master’s student
                 in Business Analytics and Artificial Intelligence at Ontario
                 Tech University. With a background in Interactive Media
@@ -324,7 +324,7 @@ function About() {
               initial="hidden"
               animate="visible"
               transition={HERO_PORTRAIT_TRANSITION}
-              className="relative perspective-1000"
+              className="hidden md:block relative perspective-1000"
             >
               <div className="relative z-10 transform-style-3d bg-white dark:bg-transparent p-4 pb-0 rounded-2xl shadow-2xl rotate-3 border border-slate-100 dark:border-slate-200 dark:border-white/10">
                 <img
