@@ -8,6 +8,7 @@ interface Project {
   title: string;
   category: string;
   description: string;
+  githubLink?: string;
   keyFeatures: string[];
   techStack: string[];
   image: string;
@@ -31,6 +32,7 @@ function EditProject() {
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Full-Stack Development"); // Default
   const [description, setDescription] = useState("");
+  const [githubLink, setGithubLink] = useState("");
   const [keyFeatures, setKeyFeatures] = useState("");
   const [techStack, setTechStack] = useState("");
   
@@ -80,6 +82,7 @@ function EditProject() {
           setTitle(data.title || "");
           setCategory(data.category || "");
           setDescription(data.description || "");
+          setGithubLink(data.githubLink || "");
           setKeyFeatures(data.keyFeatures ? data.keyFeatures.join(", ") : "");
           setTechStack(data.techStack ? data.techStack.join(", ") : "");
           
@@ -201,6 +204,7 @@ function EditProject() {
     formData.append("title", title);
     formData.append("category", category);
     formData.append("description", description);
+    formData.append("githubLink", githubLink);
     
     // Convert comma-separated strings back to arrays
     const featuresArray = keyFeatures.split(",").map(item => item.trim()).filter(i => i);
@@ -329,6 +333,17 @@ function EditProject() {
                     onChange={(e) => setTechStack(e.target.value)}
                     rows={2}
                     placeholder="React, Node.js"
+                    className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">GitHub Link (optional)</label>
+                  <input
+                    type="url"
+                    value={githubLink}
+                    onChange={(e) => setGithubLink(e.target.value)}
+                    placeholder="https://github.com/username/repository"
                     className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none"
                   />
                 </div>

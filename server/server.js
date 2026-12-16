@@ -308,6 +308,9 @@ app.post(
       description: req.body.description,
       keyFeatures: JSON.parse(req.body.keyFeatures || "[]"),
       techStack: JSON.parse(req.body.techStack || "[]"),
+      ...(req.body.githubLink?.trim()
+        ? { githubLink: req.body.githubLink.trim() }
+        : {}),
       image: allImages.length > 0 ? allImages[0] : "",
       images: allImages,
     };
@@ -385,6 +388,15 @@ app.put(
         keyFeatures: parseJsonArray(req.body.keyFeatures),
         techStack: parseJsonArray(req.body.techStack),
       };
+      const updateOperators = { $set: updateData };
+      if (typeof req.body.githubLink === "string") {
+        const githubLink = req.body.githubLink.trim();
+        if (githubLink) {
+          updateData.githubLink = githubLink;
+        } else {
+          updateOperators.$unset = { githubLink: "" };
+        }
+      }
 
       const currentImages = req.body.existingImages
         ? parseJsonArray(req.body.existingImages)
@@ -415,7 +427,7 @@ app.put(
         .collection("projects")
         .findOneAndUpdate(
           { _id: new ObjectId(req.params.id) },
-          { $set: updateData },
+          updateOperators,
           { returnDocument: "after" },
         );
 

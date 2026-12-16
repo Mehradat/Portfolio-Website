@@ -10,6 +10,7 @@ interface Project {
   category: string;
   displayOrder?: number;
   description?: string;
+  githubLink?: string;
   keyFeatures?: string[];
   techStack?: string[];
   images?: string[];
@@ -63,6 +64,7 @@ function AdminPanel() {
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Full-Stack Development"); // Default
   const [description, setDescription] = useState("");
+  const [githubLink, setGithubLink] = useState("");
   const [keyFeaturesText, setKeyFeaturesText] = useState("");
   const [techStackText, setTechStackText] = useState("");
   const [projectImages, setProjectImages] = useState<File[]>([]);
@@ -87,6 +89,7 @@ function AdminPanel() {
   const [editTitle, setEditTitle] = useState("");
   const [editCategory, setEditCategory] = useState("Full-Stack Development");
   const [editDescription, setEditDescription] = useState("");
+  const [editGithubLink, setEditGithubLink] = useState("");
   const [editKeyFeatures, setEditKeyFeatures] = useState("");
   const [editTechStack, setEditTechStack] = useState("");
   const [editImageFile, setEditImageFile] = useState<File | null>(null);
@@ -201,6 +204,7 @@ function AdminPanel() {
     formData.append("title", title);
     formData.append("category", category); // Use state
     formData.append("description", description);
+    formData.append("githubLink", githubLink);
     formData.append("keyFeatures", JSON.stringify(parsedFeatures));
     formData.append("techStack", JSON.stringify(parsedTechStack));
     formData.append("password", "123456");
@@ -220,6 +224,7 @@ function AdminPanel() {
 
       setTitle("");
       setDescription("");
+      setGithubLink("");
       setKeyFeaturesText("");
       setTechStackText("");
       setProjectImages([]);
@@ -421,6 +426,7 @@ function AdminPanel() {
     setEditTitle("");
     setEditCategory("Full-Stack Development");
     setEditDescription("");
+    setEditGithubLink("");
     setEditKeyFeatures("");
     setEditTechStack("");
     setEditImageFile(null);
@@ -448,6 +454,7 @@ function AdminPanel() {
       setEditTitle(data.title || "");
       setEditCategory(data.category || "Full-Stack Development");
       setEditDescription(data.description || "");
+      setEditGithubLink(data.githubLink || "");
       setEditKeyFeatures((data.keyFeatures || []).join(", "));
       setEditTechStack((data.techStack || []).join(", "));
 
@@ -512,6 +519,7 @@ function AdminPanel() {
     formData.append("title", editTitle);
     formData.append("category", editCategory);
     formData.append("description", editDescription);
+    formData.append("githubLink", editGithubLink);
     formData.append("keyFeatures", JSON.stringify(parseListInput(editKeyFeatures)));
     formData.append("techStack", JSON.stringify(parseListInput(editTechStack)));
     formData.append("password", "123456");
@@ -823,6 +831,17 @@ function AdminPanel() {
                   <p className="text-xs text-gray-500 mt-1">
                     First selected image will be used as the main cover.
                   </p>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">GitHub Link (optional)</label>
+                  <input
+                    type="url"
+                    value={githubLink}
+                    placeholder="https://github.com/username/repository"
+                    className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none"
+                    onChange={(e) => setGithubLink(e.target.value)}
+                  />
                 </div>
 
                 <button
@@ -1375,6 +1394,17 @@ function AdminPanel() {
                         onChange={(e) => setEditTechStack(e.target.value)}
                         rows={2}
                         placeholder="React, Node.js"
+                        className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">GitHub Link (optional)</label>
+                      <input
+                        type="url"
+                        value={editGithubLink}
+                        onChange={(e) => setEditGithubLink(e.target.value)}
+                        placeholder="https://github.com/username/repository"
                         className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none"
                       />
                     </div>
