@@ -43,6 +43,7 @@ const categories = [
   "Full-Stack Development",
   "Front-End Showcase",
   "Data Analytics & AI",
+  "Data Visualization & Storytelling",
 ];
 
 function AdminPanel() {
@@ -675,8 +676,8 @@ function AdminPanel() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50 text-gray-800">
-      <Header className="text-black" />
+    <div className="flex flex-col min-h-screen bg-gray-50 text-gray-800 dark:bg-slate-950 dark:text-white">
+      <Header className="text-slate-900 dark:text-white" />
 
       <main className="flex-grow container mx-auto px-4 py-8">
         <h2 className="text-3xl font-bold mb-8 text-center">Dashboard</h2>

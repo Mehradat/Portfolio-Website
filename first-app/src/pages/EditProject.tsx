@@ -19,6 +19,7 @@ const categories = [
   "Full-Stack Development",
   "Front-End Showcase",
   "Data Analytics & AI",
+  "Data Visualization & Storytelling",
 ];
 
 function EditProject() {
