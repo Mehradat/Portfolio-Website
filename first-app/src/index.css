@@ -1,6 +1,56 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@property --orbit-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes orbit-border {
+  to {
+    --orbit-angle: 360deg;
+  }
+}
+
+.orbit-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.orbit-border::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--orbit-angle),
+    transparent 0deg 260deg,
+    #facc15 290deg,
+    #c084fc 325deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  animation: orbit-border 2.4s linear infinite paused;
+  transition: opacity 200ms ease;
+}
+
+.orbit-border:hover::after {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-border::after {
+    animation: none;
+  }
+}
 
 @layer base {
   h1,

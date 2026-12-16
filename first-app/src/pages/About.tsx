@@ -247,6 +247,7 @@ function About() {
               initial="hidden"
               animate="visible"
               transition={REVEAL_TRANSITION}
+              className="rounded-3xl border border-white/60 dark:border-white/10 bg-white/55 dark:bg-slate-950/45 p-6 sm:p-8 shadow-2xl backdrop-blur-md"
             >
               <motion.div
                 variants={HERO_ACCENT_LINE}
@@ -348,7 +349,7 @@ function About() {
         </section>
 
         {/* Education */}
-        <section className="px-6 py-24 bg-white/90 dark:bg-slate-900/50 backdrop-blur-sm border-y border-slate-200 dark:border-white/5">
+        <section className="px-6 py-24 bg-white/45 dark:bg-slate-900/40 backdrop-blur-md border-y border-slate-200 dark:border-white/5">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <p className="text-yellow-500 uppercase tracking-[0.3em] text-xs font-bold mb-3">
@@ -363,7 +364,7 @@ function About() {
               {education.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-3xl border border-slate-200 dark:border-slate-200 dark:border-white/10 bg-white dark:bg-transparent p-6 shadow-sm hover:shadow-lg transition-all duration-300"
+                  className="rounded-3xl border border-slate-200/70 dark:border-white/10 bg-white/55 dark:bg-slate-950/40 p-6 shadow-sm backdrop-blur-md hover:shadow-lg transition-all duration-300"
                 >
                   <p className="text-sm font-bold text-yellow-500 mb-3">
                     {item.year}
@@ -381,7 +382,7 @@ function About() {
         </section>
 
         {/* Professional Experience */}
-        <section className="py-24 px-6 bg-slate-50/90 dark:bg-slate-900/50 relative overflow-hidden backdrop-blur-sm border-b border-slate-200 dark:border-white/5">
+        <section className="py-24 px-6 bg-slate-50/45 dark:bg-slate-900/40 relative overflow-hidden backdrop-blur-md border-b border-slate-200 dark:border-white/5">
           {/* Background pattern */}
           <div
             className="absolute inset-0 opacity-[0.03]"
@@ -422,9 +423,9 @@ function About() {
                     </div>
 
                     {/* Content (Right on Desktop) */}
-                    <div className="md:col-span-8 bg-white dark:bg-transparent p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-200 dark:border-white/10 group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300 relative">
+                    <div className="md:col-span-8 bg-white/55 dark:bg-slate-950/45 p-8 rounded-2xl shadow-sm border border-slate-100/70 dark:border-white/10 backdrop-blur-md group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300 relative">
                       {/* Small arrow */}
-                      <div className="hidden md:block absolute -left-2 top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-transparent transform rotate-45 border-l border-b border-slate-100 dark:border-slate-200 dark:border-white/10"></div>
+                      <div className="hidden md:block absolute -left-2 top-1/2 -translate-y-1/2 w-4 h-4 bg-white/55 dark:bg-slate-950/45 transform rotate-45 border-l border-b border-slate-100 dark:border-slate-200 dark:border-white/10"></div>
 
                       <h3 className="text-xl font-bold text-slate-800 dark:text-white">
                         {item.role}
@@ -444,7 +445,7 @@ function About() {
         </section>
 
         {/* Music Experience */}
-        <section className="px-6 py-24 bg-slate-900 text-white dark:text-white relative overflow-hidden border-b border-slate-200 dark:border-white/5">
+        <section className="px-6 py-24 bg-slate-900/65 text-white relative overflow-hidden backdrop-blur-sm border-b border-slate-200 dark:border-white/5">
           <div
             className="absolute inset-0 opacity-[0.04]"
             style={{
@@ -467,7 +468,7 @@ function About() {
               {musicHighlights.map((section) => (
                 <div
                   key={section.title}
-                  className="rounded-3xl border border-slate-700/50 dark:border-white/10 bg-slate-800/80 dark:bg-white/5 p-6 backdrop-blur-md shadow-xl"
+                  className="rounded-3xl border border-slate-700/50 dark:border-white/10 bg-slate-800/45 dark:bg-white/5 p-6 backdrop-blur-md shadow-xl"
                 >
                   <h3 className="text-2xl font-bold text-yellow-300 mb-4">
                     {section.title}
@@ -484,15 +485,20 @@ function About() {
         </section>
 
         {/* Brand Story */}
-        <section className="px-6 py-24 bg-white dark:bg-transparent relative overflow-hidden">
+        <section className="px-6 py-24 bg-transparent relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(250,204,21,0.08),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.08),transparent_30%)]"></div>
 
           <div className="max-w-6xl mx-auto relative z-10">
-            <div className="max-w-3xl mb-12">
-              <h2 className="text-4xl lg:text-5xl font-serif font-bold text-slate-900 dark:text-white leading-tight">
-                My brand combines art, structure, and emotional design.
-              </h2>
-              <p className="mt-6 text-lg leading-8 text-slate-700 dark:text-slate-300">
+            <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-12 items-end mb-14">
+              <div>
+                <p className="text-yellow-600 dark:text-yellow-300 uppercase tracking-[0.25em] text-xs font-bold mb-4">
+                  Behind the work
+                </p>
+                <h2 className="text-4xl lg:text-5xl font-serif font-bold text-slate-900 dark:text-white leading-tight">
+                  My brand combines art, structure, and emotional design.
+                </h2>
+              </div>
+              <p className="rounded-2xl border border-white/60 dark:border-white/10 border-l-4 border-l-yellow-400 bg-white/55 dark:bg-slate-950/45 p-6 lg:p-8 text-lg leading-8 text-slate-700 dark:text-slate-300 shadow-xl backdrop-blur-md">
                 My story began with music, which taught me discipline, emotional
                 awareness, storytelling, and how to connect with people. Over
                 time, my curiosity expanded into technology, interactive media,
@@ -505,8 +511,8 @@ function About() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="rounded-3xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-slate-950 p-8 text-slate-900 dark:text-white shadow-xl backdrop-blur-md">
-                <p className="text-yellow-300 text-4xl lg:text-5xl font-serif font-extrabold mb-5">
+              <div className="rounded-3xl border border-slate-200/70 dark:border-white/10 bg-white/65 dark:bg-slate-950/50 p-8 text-slate-900 dark:text-white shadow-xl backdrop-blur-md">
+                <p className="text-yellow-700 dark:text-yellow-300 text-4xl lg:text-5xl font-serif font-extrabold mb-5">
                   My Story
                 </p>
                 <div className="space-y-4 text-slate-700 dark:text-slate-300 leading-8">
@@ -540,9 +546,10 @@ function About() {
                 ].map((item) => (
                   <div
                     key={item.title}
-                    className="rounded-3xl border border-slate-200 dark:border-slate-200 dark:border-white/10 bg-white dark:bg-transparent p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                    className="orbit-border rounded-3xl border border-slate-200/70 dark:border-white/10 bg-white/55 dark:bg-slate-950/45 p-6 shadow-lg backdrop-blur-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                   >
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                    <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-3">
+                      <span className="w-2 h-2 rounded-full bg-yellow-400 shrink-0" />
                       {item.title}
                     </h3>
                     <p className="text-sm leading-7 text-slate-700 dark:text-slate-300">
@@ -556,7 +563,7 @@ function About() {
         </section>
 
         {/* Philosophy */}
-        <section className="py-32 px-6 bg-slate-900 text-slate-900 dark:text-white text-center relative overflow-hidden">
+        <section className="py-32 px-6 bg-slate-900/65 text-white text-center relative overflow-hidden backdrop-blur-sm">
           {/* Dynamic background circles */}
           <motion.div
             animate={PHILOSOPHY_ORB.animate}

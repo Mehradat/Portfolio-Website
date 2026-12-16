@@ -18,11 +18,11 @@ interface Project {
 
 const categories = [
   "All Projects",
-  "Music + Code Integration",
+  "Data Analytics & AI",
   "Full-Stack Development",
   "Front-End Showcase",
-  "Data Analytics & AI",
   "Data Visualization & Storytelling",
+  "Music + Code Integration",
 ];
 
 function Projects() {
@@ -181,15 +181,21 @@ function Projects() {
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap justify-center gap-4 mb-8">
+        <div
+          role="group"
+          aria-label="Filter projects by category"
+          className="mb-8 grid grid-cols-2 gap-2 sm:gap-3 md:flex md:flex-wrap md:justify-center md:gap-4"
+        >
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
+              aria-pressed={activeCategory === cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-6 py-3 rounded-lg border-2 ${
+              className={`min-h-12 rounded-xl border px-2.5 py-2 text-center text-xs font-medium leading-tight transition-all duration-200 sm:text-sm md:min-h-0 md:rounded-lg md:border-2 md:px-6 md:py-3 md:text-base ${
                 activeCategory === cat
-                  ? "bg-yellow-400 text-black"
-                  : "bg-white dark:bg-transparent text-gray-500 dark:text-slate-400"
+                  ? "border-yellow-400 bg-yellow-400 text-black shadow-md shadow-yellow-400/20"
+                  : "border-slate-200/80 bg-white/70 text-slate-600 backdrop-blur-md hover:border-yellow-400/70 hover:text-slate-900 dark:border-white/10 dark:bg-slate-900/50 dark:text-slate-300 dark:hover:text-white"
               }`}
             >
               {cat}
