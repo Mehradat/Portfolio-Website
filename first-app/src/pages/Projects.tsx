@@ -172,7 +172,7 @@ function Projects() {
     <div className="min-h-screen transition-colors duration-500  bg-transparent dark:bg-transparent font-sans text-slate-800 dark:text-white">
       <Header className="text-slate-900 dark:text-white" />
 
-      <main className="max-w-7xl mx-auto px-6 py-12">
+      <main className="max-w-screen-2xl mx-auto px-6 py-12">
         {/* Header */}
         <div className="text-center mb-16">
           <h1 className="text-6xl md:text-7xl font-serif font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">
@@ -296,7 +296,7 @@ function Projects() {
               key={project._id}
               className={
                 viewMode === "list"
-                  ? "flex flex-col lg:flex-row gap-8 lg:gap-12 items-center overflow-x-hidden p-2"
+                  ? "flex flex-col lg:flex-row gap-8 items-center overflow-x-hidden p-2"
                   : "flex h-full flex-col overflow-hidden rounded-2xl border border-white/50 dark:border-white/10 bg-white/70 dark:bg-slate-900/40 shadow-lg"
               }
             >
@@ -317,7 +317,7 @@ function Projects() {
                   return (
                     <>
                       <div 
-                        className="group relative rounded-xl overflow-hidden border border-slate-300 dark:border-white/20/90 shadow-[0_14px_35px_rgba(15,23,42,0.22)] hover:border-yellow-500/80 hover:shadow-[0_18px_45px_rgba(234,179,8,0.4)] dark:hover:border-yellow-400/80 dark:hover:shadow-[0_18px_45px_rgba(234,179,8,0.24)] transition-all duration-300 aspect-[16/10] bg-slate-100 dark:bg-slate-800/50"
+                        className="group relative rounded-xl overflow-hidden border border-slate-300 dark:border-white/20/90 shadow-[0_14px_35px_rgba(15,23,42,0.22)] hover:border-yellow-500/80 hover:shadow-[0_18px_45px_rgba(234,179,8,0.4)] dark:hover:border-yellow-400/80 dark:hover:shadow-[0_18px_45px_rgba(234,179,8,0.24)] transition-all duration-300 aspect-[3/2] bg-slate-100 dark:bg-slate-800/50"
                         onTouchStart={handleTouchStart}
                         onTouchMove={handleTouchMove}
                         onTouchEnd={() => handleTouchEndProject(project._id, images.length)}
