@@ -29,6 +29,7 @@ function Projects() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All Projects");
+  const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const [projectSlideIndex, setProjectSlideIndex] = useState<Record<string, number>>({});
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [lightboxImages, setLightboxImages] = useState<string[]>([]);
@@ -180,7 +181,7 @@ function Projects() {
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap justify-center gap-4 mb-16">
+        <div className="flex flex-wrap justify-center gap-4 mb-8">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -194,6 +195,30 @@ function Projects() {
               {cat}
             </button>
           ))}
+        </div>
+
+        <div className="hidden md:flex justify-end mb-8">
+          <div
+            role="group"
+            aria-label="Project display mode"
+            className="inline-flex gap-1 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 p-1"
+          >
+            {(["list", "grid"] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={viewMode === mode}
+                onClick={() => setViewMode(mode)}
+                className={`rounded-md px-4 py-2 text-sm font-medium capitalize transition-colors ${
+                  viewMode === mode
+                    ? "bg-yellow-400 text-black"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                }`}
+              >
+                {mode}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Projects */}
@@ -264,12 +289,19 @@ function Projects() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="space-y-24"
+              className={viewMode === "list" ? "space-y-24" : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8"}
             >
           {filteredProjects.map((project, index) => (
-            <div key={project._id} className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center overflow-x-hidden p-2">
+            <div
+              key={project._id}
+              className={
+                viewMode === "list"
+                  ? "flex flex-col lg:flex-row gap-8 lg:gap-12 items-center overflow-x-hidden p-2"
+                  : "flex h-full flex-col overflow-hidden rounded-2xl border border-white/50 dark:border-white/10 bg-white/70 dark:bg-slate-900/40 shadow-lg"
+              }
+            >
               <motion.div 
-                className="w-full lg:w-7/12"
+                className={viewMode === "list" ? "w-full lg:w-7/12" : "w-full"}
                 initial={{ opacity: 0, x: -80 }}
                 whileInView={index === 0 ? undefined : { opacity: 1, x: 0 }}
                 animate={index === 0 ? { opacity: 1, x: 0 } : undefined}
@@ -357,7 +389,9 @@ function Projects() {
               </motion.div>
 
               <motion.div 
-                className="w-full lg:w-5/12 bg-white/70 dark:bg-slate-900/40 p-6 md:p-8 rounded-2xl backdrop-blur-md shadow-lg border border-white/50 dark:border-white/10"
+                className={`w-full ${
+                  viewMode === "list" ? "lg:w-5/12 rounded-2xl shadow-lg border border-white/50 dark:border-white/10" : "flex-1"
+                } bg-white/70 dark:bg-slate-900/40 p-6 md:p-8 backdrop-blur-md`}
                 initial={{ opacity: 0, x: 80 }}
                 whileInView={index === 0 ? undefined : { opacity: 1, x: 0 }}
                 animate={index === 0 ? { opacity: 1, x: 0 } : undefined}

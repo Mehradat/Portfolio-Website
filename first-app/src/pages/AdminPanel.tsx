@@ -872,7 +872,7 @@ function AdminPanel() {
                     <p className="text-sm text-gray-500 mb-4">{p.category || "No Category"}</p>
 
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs text-gray-500">Drag to reorder</span>
+                      <span className="min-w-0 break-words text-xs font-bold text-gray-500">{p.title}</span>
                       <span className="text-xs font-semibold text-gray-700">#{index + 1}</span>
                     </div>
                     
