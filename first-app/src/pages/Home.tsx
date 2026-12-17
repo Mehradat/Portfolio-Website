@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
@@ -33,6 +34,8 @@ const RevealOnScroll = ({ children, className = "", delay = 0 }: { children: Rea
 );
 
 function Home() {
+    const [isBioExpanded, setIsBioExpanded] = useState(false);
+
     return (
         <div className="text-slate-900 dark:text-white min-h-screen transition-colors duration-500 overflow-x-hidden">
       
@@ -53,14 +56,68 @@ function Home() {
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif leading-tight text-slate-900 dark:text-white max-w-xl">
                     Hello, my name is <br /> <span className="text-yellow-500 dark:text-yellow-400">Mehrad Ata</span>
                     </h2>
-                    <p className="text-sm sm:text-base lg:text-base text-slate-700 dark:text-slate-300 max-w-lg mt-5 sm:mt-6 leading-relaxed text-justify">
-                    Full-stack web developer, Business Analytics and AI graduate student, and musician passionate about combining technology, data, and creativity. <br />
-I specialize in full-stack web development, building responsive, user-centered digital experiences across front-end and back-end technologies. I enjoy transforming ideas and design concepts into clean, scalable, and functional applications. <br /><br />
+                    <div className="text-sm sm:text-base lg:text-base text-slate-700 dark:text-slate-300 max-w-lg mt-5 sm:mt-6 leading-relaxed text-left sm:text-justify">
+                      <p>
+                        Full-stack web developer, Business Analytics and AI graduate student, and musician passionate about combining technology, data, and creativity.
+                      </p>
 
-Currently pursuing a Master’s degree in Business Analytics and Artificial Intelligence at Ontario Tech University, I’m expanding my expertise in data analysis, visualization, statistics, and machine learning to transform complex information into meaningful insights. <br /><br />
+                      <div className="hidden sm:block">
+                        <p className="mt-4">
+                          I specialize in full-stack web development, building responsive, user-centered digital experiences across front-end and back-end technologies. I enjoy transforming ideas and design concepts into clean, scalable, and functional applications.
+                        </p>
+                        <p className="mt-4">
+                          Currently pursuing a Master’s degree in Business Analytics and Artificial Intelligence at Ontario Tech University, I’m expanding my expertise in data analysis, visualization, statistics, and machine learning to transform complex information into meaningful insights.
+                        </p>
+                        <p className="mt-4">
+                          Beyond technology, I bring over 20 years of experience in music as a performer, composer, and vocalist. My musical background shapes my creative perspective, allowing me to approach technology and problem-solving with both analytical thinking and artistic vision.
+                        </p>
+                      </div>
 
-Beyond technology, I bring over 20 years of experience in music as a performer, composer, and vocalist. My musical background shapes my creative perspective, allowing me to approach technology and problem-solving with both analytical thinking and artistic vision.
-                    </p>
+                      <div className="sm:hidden">
+                        <AnimatePresence initial={false}>
+                          {isBioExpanded && (
+                            <motion.div
+                              id="mobile-bio-details"
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              transition={{ duration: 0.35, ease: "easeInOut" }}
+                              className="overflow-hidden"
+                            >
+                              <div className="mt-4 space-y-4 border-l-2 border-yellow-400/70 pl-4">
+                                <p>
+                                  I specialize in full-stack web development, building responsive, user-centered digital experiences across front-end and back-end technologies. I enjoy transforming ideas and design concepts into clean, scalable, and functional applications.
+                                </p>
+                                <p>
+                                  Currently pursuing a Master’s degree in Business Analytics and Artificial Intelligence at Ontario Tech University, I’m expanding my expertise in data analysis, visualization, statistics, and machine learning to transform complex information into meaningful insights.
+                                </p>
+                                <p>
+                                  Beyond technology, I bring over 20 years of experience in music as a performer, composer, and vocalist. My musical background shapes my creative perspective, allowing me to approach technology and problem-solving with both analytical thinking and artistic vision.
+                                </p>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+
+                        <button
+                          type="button"
+                          aria-expanded={isBioExpanded}
+                          aria-controls="mobile-bio-details"
+                          onClick={() => setIsBioExpanded((expanded) => !expanded)}
+                          className="mt-3 inline-flex items-center gap-2 rounded-full border border-yellow-400/50 bg-yellow-400/10 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-yellow-400/20 dark:text-yellow-200"
+                        >
+                          {isBioExpanded ? "Show less" : "Read full bio"}
+                          <svg
+                            className={`h-4 w-4 transition-transform duration-300 ${isBioExpanded ? "rotate-180" : ""}`}
+                            viewBox="0 0 20 20"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
                     <div className="flex flex-col sm:flex-row gap-4 mt-7 sm:mt-8 w-full sm:w-auto">
                     <a
                       href="/projects"
