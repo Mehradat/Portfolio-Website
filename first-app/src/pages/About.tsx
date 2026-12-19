@@ -269,25 +269,34 @@ function About() {
                   Musician, Data & Web Developer.
                 </motion.span>
               </h1>
-              <p className="text-xl text-slate-700 dark:text-slate-300 mb-8 leading-relaxed max-w-lg text-justify">
-                I’m a creative technologist, web developer, and Master’s student
-                in Business Analytics and Artificial Intelligence at Ontario
-                Tech University. With a background in Interactive Media
-                Management from Sheridan College, I combine technical
-                development, analytical thinking, and creative problem-solving
-                to build meaningful digital experiences. My work spans front-end
-                and back-end development, data analytics, and data
-                visualization. I enjoy transforming complex ideas and data into
-                intuitive, accessible, and user-centered digital solutions.
-                Beyond technology, I bring over 20 years of experience in music
-                as a performer, composer, and educator. My musical background
-                has shaped the way I approach creativity, structure, and
-                storytelling—perspectives I continue to bring into my work in
-                technology. I’m passionate about exploring the intersection of
-                technology, data, AI, and creativity, and continuously
-                developing solutions that connect innovation with real-world
-                needs.
-              </p>
+              <div className="mb-8 max-w-lg space-y-4 text-base leading-relaxed text-left text-slate-700 dark:text-slate-300 sm:space-y-5 sm:text-lg lg:text-xl">
+                <p>
+                  I’m a creative technologist, web developer, and Master’s student
+                  in Business Analytics and Artificial Intelligence at Ontario
+                  Tech University. With a background in Interactive Media
+                  Management from Sheridan College, I combine technical
+                  development, analytical thinking, and creative problem-solving
+                  to build meaningful digital experiences.
+                </p>
+                <p>
+                  My work spans front-end and back-end development, data analytics,
+                  and data visualization. I enjoy transforming complex ideas and
+                  data into intuitive, accessible, and user-centered digital
+                  solutions.
+                </p>
+                <p>
+                  Beyond technology, I bring over 20 years of experience in music
+                  as a performer, composer, and educator. My musical background has
+                  shaped the way I approach creativity, structure, and
+                  storytelling—perspectives I continue to bring into my work in
+                  technology.
+                </p>
+                <p>
+                  I’m passionate about exploring the intersection of technology,
+                  data, AI, and creativity, and continuously developing solutions
+                  that connect innovation with real-world needs.
+                </p>
+              </div>
               <div className="flex gap-4">
                 {cvUrl ? (
                   <motion.a
